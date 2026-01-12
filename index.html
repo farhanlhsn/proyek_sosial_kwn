@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PerisaiDigital - Lindungi Jejak Digital Anda dari Doxing</title>
+    <meta name="description"
+        content="Kampanye edukasi tentang bahaya doxing dan cara melindungi privasi digital Anda. Pelajari OSINT dan toolkit keamanan digital.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ef4444'%3E%3Cpath d='M12 2L4 6v5c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4zm0 18c-3.2-1-6-5.2-6-9V7.3l6-3 6 3V11c0 3.8-2.8 8-6 9z'/%3E%3Cpath d='M12 8c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #991b1b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Smooth Transitions */
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Accordion Animation */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.active {
+            max-height: 500px;
+        }
+
+        /* Terminal Effect */
+        .terminal-text {
+            font-family: 'Courier New', monospace;
+            color: #22c55e;
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse-slow {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Animated Grid Background */
+        @keyframes grid-flow {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 0 -40px;
+            }
+        }
+
+        .grid-bg-animated {
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: grid-flow 3s linear infinite;
+        }
+
+        /* Floating Orbs Animation */
+        @keyframes float-slow {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(10px, -20px) scale(1.05);
+            }
+
+            50% {
+                transform: translate(-5px, -10px) scale(0.95);
+            }
+
+            75% {
+                transform: translate(-15px, -25px) scale(1.02);
+            }
+        }
+
+        @keyframes float-slow-reverse {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(-15px, 15px) scale(0.98);
+            }
+
+            50% {
+                transform: translate(10px, 20px) scale(1.03);
+            }
+
+            75% {
+                transform: translate(5px, -10px) scale(0.97);
+            }
+        }
+
+        .animate-float {
+            animation: float-slow 8s ease-in-out infinite;
+        }
+
+        .animate-float-reverse {
+            animation: float-slow-reverse 10s ease-in-out infinite;
+        }
+
+        /* Subtle glow pulse for orbs */
+        @keyframes glow-pulse {
+
+            0%,
+            100% {
+                opacity: 0.1;
+                filter: blur(60px);
+            }
+
+            50% {
+                opacity: 0.2;
+                filter: blur(80px);
+            }
+        }
+
+        .animate-glow {
+            animation: glow-pulse 4s ease-in-out infinite;
+        }
+
+        /* Scroll Indicator Animation */
+        @keyframes bounce-slow {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(12px);
+            }
+        }
+
+        .animate-bounce-slow {
+            animation: bounce-slow 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center space-x-2 hover:opacity-80 transition-opacity">
+                    <svg class="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2L4 6v5c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4zm0 18c-3.2-1-6-5.2-6-9V7.3l6-3 6 3V11c0 3.8-2.8 8-6 9z" />
+                        <path d="M12 8c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z" />
+                    </svg>
+                    <span class="text-xl font-bold text-white">Perisai<span class="text-red-500">Digital</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-slate-300 hover:text-white transition-all">Apa itu Doxing</a>
+                    <a href="#osint" class="text-slate-300 hover:text-white transition-all">Simulasi OSINT</a>
+                    <a href="#toolkit" class="text-slate-300 hover:text-white transition-all">Toolkit</a>
+                    <a href="#quiz" class="text-slate-300 hover:text-white transition-all">Quiz</a>
+                    <a href="#quiz"
+                        class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-all font-semibold flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Cek Skor Privasi
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#about" class="block text-slate-300 hover:text-white transition-all">Apa itu Doxing</a>
+                <a href="#osint" class="block text-slate-300 hover:text-white transition-all">Simulasi OSINT</a>
+                <a href="#toolkit" class="block text-slate-300 hover:text-white transition-all">Toolkit</a>
+                <a href="#quiz" class="block text-slate-300 hover:text-white transition-all">Quiz</a>
+                <a href="#quiz"
+                    class="block bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-all font-semibold text-center">
+                    Cek Skor Privasi
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero"
+        class="relative min-h-screen flex flex-col justify-center px-4 sm:px-6 lg:px-8 grid-bg-animated overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-red-950/20 via-transparent to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10 pt-16">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Alert Badge -->
+                <div
+                    class="inline-flex items-center space-x-2 bg-red-950/50 border border-red-800 rounded-full px-4 py-2 mb-8">
+                    <svg class="w-5 h-5 text-red-500 animate-pulse-slow" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2L2 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 16l-4-4 1.41-1.41L12 15.17l2.59-2.58L16 14l-4 4z" />
+                    </svg>
+                    <span class="text-red-400 text-sm font-medium">Aksi Sosial Mahasiswa Informatika</span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    <span class="text-white">Doxing:</span><br />
+                    <span class="gradient-text">The Digital Silencer</span>
+                </h1>
+
+                <p class="text-xl md:text-2xl text-slate-400 mb-10 leading-relaxed">
+                    Data pribadi Anda menjadi senjata untuk membungkam kebebasan berpendapat.
+                    Pelajari cara kerja <span class="text-blue-400 font-semibold">Open-Source Intelligence
+                        (OSINT)</span>
+                    dan lindungi jejak digital Anda dari serangan doxing.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#osint"
+                        class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all shadow-lg shadow-red-900/50 hover:shadow-red-900/80">
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span>Check Your Risk</span>
+                        </div>
+                    </a>
+                    <a href="#legal"
+                        class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all border border-slate-700">
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Learn the Law</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decorative Elements (Animated) -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-red-600/20 rounded-full blur-3xl animate-float animate-glow">
+        </div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl animate-float-reverse animate-glow"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl animate-float"
+            style="animation-delay: 2s;"></div>
+
+        <!-- Scroll Indicator -->
+        <a href="#about"
+            class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-slate-400 hover:text-white transition-all group cursor-pointer">
+            <span class="text-sm font-medium opacity-70 group-hover:opacity-100 transition-opacity">Scroll ke
+                bawah</span>
+            <div class="animate-bounce-slow">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </div>
+        </a>
+    </section>
+
+    <!-- Educational Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left: Content -->
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Mengapa <span class="text-red-500">Doxing</span> Berbahaya?
+                    </h2>
+
+                    <div class="space-y-6 text-slate-300 text-lg">
+                        <p class="leading-relaxed">
+                            <span class="text-white font-semibold">Doxing</span> adalah praktik mencari dan menyebarkan
+                            informasi pribadi seseorang tanpa izin, dengan tujuan intimidasi, pelecehan, atau balas
+                            dendam. Data seperti alamat rumah, nomor telepon, email, bahkan foto keluarga—dikumpulkan
+                            dari jejak digital yang Anda tinggalkan.
+                        </p>
+
+                        <p class="leading-relaxed">
+                            Target utama doxing adalah <span class="text-blue-400 font-semibold">aktivis</span>, <span
+                                class="text-blue-400 font-semibold">jurnalis</span>, dan siapa saja yang berani
+                            bersuara. Akibatnya? <span class="text-red-400 font-semibold">"Chilling Effect"</span>—rasa
+                            takut yang membuat orang enggan berbicara atau mengkritik, karena khawatir identitas mereka
+                            akan dibongkar dan keselamatan terancam.
+                        </p>
+
+                        <div class="bg-slate-800 border-l-4 border-red-500 p-6 rounded-r-lg">
+                            <p class="text-white font-semibold mb-2">Efek Nyata di Indonesia:</p>
+                            <p class="text-slate-300">
+                                Dari kasus jurnalis investigasi yang di-doxing hingga aktivis lingkungan yang menerima
+                                ancaman fisik, doxing bukan sekadar gangguan online—ini adalah <span
+                                    class="text-red-400 font-semibold">serangan terhadap kebebasan berpendapat dan
+                                    demokrasi</span>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Visual -->
+                <div class="relative">
+                    <div class="glass rounded-2xl p-8 relative overflow-hidden">
+                        <!-- Abstract Data Leak Visual -->
+                        <div class="relative h-96 flex items-center justify-center">
+                            <!-- Center Shield Icon -->
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg class="w-32 h-32 text-red-500 opacity-20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2L4 6v5c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4zm0 18c-3.2-1-6-5.2-6-9V7.3l6-3 6 3V11c0 3.8-2.8 8-6 9z" />
+                                </svg>
+                            </div>
+
+                            <!-- Data Points -->
+                            <div
+                                class="absolute top-10 left-10 bg-red-500/20 border border-red-500 rounded-lg px-3 py-2 text-xs text-red-400 animate-pulse">
+                                📍 Lokasi GPS
+                            </div>
+                            <div class="absolute top-24 right-12 bg-blue-500/20 border border-blue-500 rounded-lg px-3 py-2 text-xs text-blue-400 animate-pulse"
+                                style="animation-delay: 0.5s">
+                                📧 Email Address
+                            </div>
+                            <div class="absolute bottom-32 left-16 bg-yellow-500/20 border border-yellow-500 rounded-lg px-3 py-2 text-xs text-yellow-400 animate-pulse"
+                                style="animation-delay: 1s">
+                                📞 Phone Number
+                            </div>
+                            <div class="absolute bottom-16 right-20 bg-purple-500/20 border border-purple-500 rounded-lg px-3 py-2 text-xs text-purple-400 animate-pulse"
+                                style="animation-delay: 1.5s">
+                                🏠 Home Address
+                            </div>
+                            <div class="absolute top-1/2 left-1/4 bg-green-500/20 border border-green-500 rounded-lg px-3 py-2 text-xs text-green-400 animate-pulse"
+                                style="animation-delay: 2s">
+                                👤 Full Name
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <p class="text-slate-400 text-sm">Setiap jejak digital Anda bisa dieksploitasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OSINT Simulation Section (Dark Terminal Style) -->
+    <section id="osint" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950 border-y border-slate-800">
+        <div class="max-w-5xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <div
+                    class="inline-flex items-center space-x-2 bg-green-950/30 border border-green-800 rounded-full px-4 py-2 mb-6">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="terminal-text text-sm font-medium">SYSTEM ACTIVE</span>
+                </div>
+
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Simulasi <span class="text-green-500">OSINT</span>
+                </h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                    Open-Source Intelligence: Teknik yang digunakan untuk mengumpulkan informasi dari sumber publik.
+                    <span class="text-red-400 font-semibold">Peretas tidak perlu "membobol"—mereka hanya mengambil apa
+                        yang Anda tinggalkan.</span>
+                </p>
+            </div>
+
+            <!-- Terminal Interface -->
+            <div class="bg-slate-900 border-2 border-green-900/50 rounded-lg overflow-hidden shadow-2xl">
+                <!-- Terminal Header -->
+                <div class="bg-slate-800 px-4 py-3 flex items-center space-x-2 border-b border-green-900/50">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    </div>
+                    <span class="terminal-text text-sm ml-4">~/google-dork-generator</span>
+                </div>
+
+                <!-- Terminal Body -->
+                <div class="p-6 space-y-4">
+                    <div class="terminal-text text-sm mb-4">
+                        <span class="text-slate-500">$</span> <span class="text-green-400">echo</span> "Test seberapa
+                        mudah data Anda ditemukan..."<br />
+                        <span class="text-slate-500">></span> Masukkan nama Anda untuk generate Google Dork query
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-green-400 text-sm mb-2 terminal-text">TARGET NAME:</label>
+                            <input type="text" id="target-name" placeholder='Contoh: "John Doe"'
+                                class="w-full bg-slate-800 border border-green-900/50 text-green-400 terminal-text px-4 py-3 rounded focus:outline-none focus:border-green-500 transition-all" />
+                        </div>
+
+                        <button id="generate-dork"
+                            class="w-full bg-green-600 hover:bg-green-700 text-slate-900 font-semibold py-3 rounded transition-all">
+                            <div class="flex items-center justify-center space-x-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                                <span>GENERATE DORK QUERIES</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Results -->
+                    <div id="dork-results" class="hidden space-y-3 mt-6 pt-6 border-t border-green-900/30">
+                        <div class="terminal-text text-sm text-green-400 mb-3">
+                            <span class="text-slate-500">></span> OSINT Query Results:
+                        </div>
+                        <div id="dork-links" class="space-y-2"></div>
+
+                        <div class="bg-red-950/30 border border-red-800/50 rounded p-4 mt-6">
+                            <p class="text-red-400 text-sm font-semibold mb-2">⚠️ WARNING:</p>
+                            <p class="text-slate-400 text-sm">
+                                Ini hanya simulasi untuk menunjukkan betapa mudahnya data publik Anda diakses.
+                                Bayangkan jika seseorang dengan niat jahat menggunakan teknik ini terhadap Anda.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Breach Alert -->
+            <div class="mt-8 glass border border-red-800/50 rounded-lg p-6">
+                <div class="flex items-start space-x-4">
+                    <svg class="w-12 h-12 text-red-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                    </svg>
+                    <div>
+                        <h3 class="text-xl font-bold text-red-400 mb-2">Risiko Data Breach</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Kebocoran data dari platform e-commerce, layanan kesehatan, atau institusi pemerintah
+                            membuat informasi pribadi Anda (email, password, nomor KTP) dijual di dark web.
+                            Data ini kemudian digunakan untuk doxing atau serangan phishing yang lebih canggih.
+                        </p>
+                        <p class="text-slate-400 text-sm mt-3">
+                            💡 Tip: Gunakan <a href="https://haveibeenpwned.com" target="_blank"
+                                class="text-blue-400 hover:underline">Have I Been Pwned</a>
+                            untuk cek apakah email Anda pernah bocor.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actionable Toolkit Section -->
+    <section id="toolkit" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900">
+        <div class="max-w-5xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    Digital Hygiene <span class="text-blue-500">101</span>
+                </h2>
+                <p class="text-slate-400 text-lg max-w-2xl mx-auto">
+                    Langkah-langkah praktis untuk melindungi privasi digital Anda.
+                    Implementasi sederhana dengan dampak besar terhadap keamanan data pribadi.
+                </p>
+            </div>
+
+            <!-- Checklist Items (Accordion Style) -->
+            <div class="space-y-4">
+                <!-- Item 1: 2FA -->
+                <div
+                    class="glass rounded-lg overflow-hidden border border-slate-800 hover:border-blue-600/50 transition-all">
+                    <button class="accordion-btn w-full flex items-center justify-between p-6 text-left"
+                        data-target="acc-1">
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Aktifkan 2FA (Two-Factor Authentication)
+                                </h3>
+                                <p class="text-slate-400 text-sm">Lapisan keamanan ganda untuk akun Anda</p>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-slate-400 transform transition-transform accordion-icon" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="acc-1" class="accordion-content bg-slate-800/50">
+                        <div class="p-6 space-y-3 text-slate-300">
+                            <p><span class="text-white font-semibold">Mengapa penting:</span> Bahkan jika password Anda
+                                bocor, 2FA mencegah akses tidak sah ke akun Anda.</p>
+                            <p><span class="text-white font-semibold">Cara implementasi:</span></p>
+                            <ul class="list-disc list-inside space-y-2 ml-4">
+                                <li>Gunakan <span class="text-blue-400 font-semibold">app authenticator</span> (Google
+                                    Authenticator, Authy, Microsoft Authenticator) bukan SMS.</li>
+                                <li>Aktifkan di semua akun penting: Email, media sosial, banking, e-commerce.</li>
+                                <li>Simpan backup codes di tempat aman (tidak di cloud tanpa enkripsi).</li>
+                            </ul>
+                            <p class="text-yellow-400 text-sm">⚠️ SMS-based 2FA rentan terhadap SIM swapping attack.
+                                Selalu pilih app-based.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2: Metadata -->
+                <div
+                    class="glass rounded-lg overflow-hidden border border-slate-800 hover:border-blue-600/50 transition-all">
+                    <button class="accordion-btn w-full flex items-center justify-between p-6 text-left"
+                        data-target="acc-2">
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Hapus Metadata dari Foto</h3>
+                                <p class="text-slate-400 text-sm">Foto Anda menyimpan lokasi GPS yang tepat</p>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-slate-400 transform transition-transform accordion-icon" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="acc-2" class="accordion-content bg-slate-800/50">
+                        <div class="p-6 space-y-3 text-slate-300">
+                            <p><span class="text-white font-semibold">Risiko:</span> Setiap foto dari smartphone
+                                menyimpan EXIF data termasuk koordinat GPS, waktu pengambilan, dan jenis device. Ini
+                                membocorkan lokasi rumah atau kantor Anda.</p>
+                            <p><span class="text-white font-semibold">Solusi:</span></p>
+                            <ul class="list-disc list-inside space-y-2 ml-4">
+                                <li>Nonaktifkan GPS tagging di pengaturan kamera smartphone.</li>
+                                <li>Gunakan tool seperti <span class="text-purple-400 font-semibold">ExifTool</span>
+                                    (desktop) atau <span class="text-purple-400 font-semibold">Scrambled Exif</span>
+                                    (Android).</li>
+                                <li>Sebelum upload foto ke sosmed, hapus metadata terlebih dahulu.</li>
+                            </ul>
+                            <p class="text-yellow-400 text-sm">💡 Banyak platform sosial otomatis menghapus EXIF, tapi
+                                jangan bergantung pada ini—lebih baik bersihkan manual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3: Email Separation -->
+                <div
+                    class="glass rounded-lg overflow-hidden border border-slate-800 hover:border-blue-600/50 transition-all">
+                    <button class="accordion-btn w-full flex items-center justify-between p-6 text-left"
+                        data-target="acc-3">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Pisahkan Email Publik & Pribadi</h3>
+                                <p class="text-slate-400 text-sm">Jangan gunakan satu email untuk semua keperluan</p>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-slate-400 transform transition-transform accordion-icon" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="acc-3" class="accordion-content bg-slate-800/50">
+                        <div class="p-6 space-y-3 text-slate-300">
+                            <p><span class="text-white font-semibold">Strategi:</span> Gunakan sistem
+                                "compartmentalization" untuk email.</p>
+                            <ul class="list-disc list-inside space-y-2 ml-4">
+                                <li><span class="text-red-400 font-semibold">Email Publik:</span> Untuk media sosial,
+                                    forum, newsletter (nama lengkap boleh digunakan).</li>
+                                <li><span class="text-red-400 font-semibold">Email Pribadi:</span> Untuk banking,
+                                    keluarga, pekerjaan (jangan disebarkan di internet).</li>
+                                <li><span class="text-red-400 font-semibold">Email Disposable:</span> Untuk registrasi
+                                    sekali pakai (gunakan layanan seperti Temp Mail).</li>
+                            </ul>
+                            <p><span class="text-white font-semibold">Bonus tip:</span> Gunakan alias email (fitur di
+                                ProtonMail atau SimpleLogin) untuk tracking siapa yang menjual data Anda.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4: Social Media Privacy -->
+                <div
+                    class="glass rounded-lg overflow-hidden border border-slate-800 hover:border-blue-600/50 transition-all">
+                    <button class="accordion-btn w-full flex items-center justify-between p-6 text-left"
+                        data-target="acc-4">
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-white">Kunci Privasi Media Sosial</h3>
+                                <p class="text-slate-400 text-sm">Batasi siapa yang bisa melihat informasi Anda</p>
+                            </div>
+                        </div>
+                        <svg class="w-6 h-6 text-slate-400 transform transition-transform accordion-icon" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="acc-4" class="accordion-content bg-slate-800/50">
+                        <div class="p-6 space-y-3 text-slate-300">
+                            <p><span class="text-white font-semibold">Audit sosial media Anda:</span></p>
+                            <ul class="list-disc list-inside space-y-2 ml-4">
+                                <li>Set akun ke <span class="text-green-400 font-semibold">Private/Friends Only</span>
+                                    jika tidak ada kebutuhan publik.</li>
+                                <li>Hapus informasi pribadi dari bio: Nomor telepon, alamat, tanggal lahir lengkap.</li>
+                                <li>Review foto-foto lama: Hapus yang mengandung lokasi sensitif (rumah, sekolah anak,
+                                    dll).</li>
+                                <li>Nonaktifkan tagging otomatis: Jangan biarkan orang lain tag Anda tanpa persetujuan.
+                                </li>
+                                <li>Matikan fitur "Find me by phone number/email" di Instagram, Facebook, X.</li>
+                            </ul>
+                            <p class="text-yellow-400 text-sm">⚠️ Bahkan akun "teman saja" bisa bocor jika teman Anda
+                                di-hack atau akunnya publik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Quick Tips -->
+            <div class="mt-12 grid md:grid-cols-3 gap-6">
+                <div class="glass rounded-lg p-6 border border-slate-800">
+                    <div class="text-3xl mb-3">🔐</div>
+                    <h4 class="text-lg font-semibold text-white mb-2">Password Manager</h4>
+                    <p class="text-slate-400 text-sm">Gunakan Bitwarden atau 1Password untuk generate password unik
+                        untuk setiap akun.</p>
+                </div>
+                <div class="glass rounded-lg p-6 border border-slate-800">
+                    <div class="text-3xl mb-3">🌐</div>
+                    <h4 class="text-lg font-semibold text-white mb-2">VPN Terpercaya</h4>
+                    <p class="text-slate-400 text-sm">Sembunyikan IP address Anda saat browsing, terutama di Wi-Fi
+                        publik.</p>
+                </div>
+                <div class="glass rounded-lg p-6 border border-slate-800">
+                    <div class="text-3xl mb-3">🗑️</div>
+                    <h4 class="text-lg font-semibold text-white mb-2">Delete Old Accounts</h4>
+                    <p class="text-slate-400 text-sm">Tutup akun lama yang tidak terpakai untuk minimalisir permukaan
+                        serangan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz"
+        class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950 border-t border-slate-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-green-600/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Seberapa Aman Anda? <span class="text-green-500">Cek Skor
+                    Privasi</span></h2>
+
+            <div class="glass p-8 rounded-2xl border border-slate-700 text-left">
+                <div id="quiz-container" class="space-y-6">
+                    <div class="space-y-3">
+                        <p class="text-lg text-white font-medium">1. Apakah Anda menggunakan password yang sama untuk
+                            email dan medsos?</p>
+                        <div class="flex gap-4">
+                            <button onclick="updateScore(0)"
+                                class="quiz-btn px-6 py-2 rounded-lg border border-red-500/50 hover:bg-red-500/20 text-slate-300 transition-all">Ya,
+                                biar gampang ingat</button>
+                            <button onclick="updateScore(25)"
+                                class="quiz-btn px-6 py-2 rounded-lg border border-green-500/50 hover:bg-green-500/20 text-slate-300 transition-all">Tidak,
+                                semua beda</button>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-lg text-white font-medium">2. Apakah 2FA (Two-Factor Authentication) aktif di
+                            akun utama Anda?</p>
+                        <div class="flex gap-4">
+                            <button onclick="updateScore(25)"
+                                class="quiz-btn px-6 py-2 rounded-lg border border-green-500/50 hover:bg-green-500/20 text-slate-300 transition-all">Sudah
+                                Aktif</button>
+                            <button onclick="updateScore(0)"
+                                class="quiz-btn px-6 py-2 rounded-lg border border-red-500/50 hover:bg-red-500/20 text-slate-300 transition-all">Belum
+                                / Ribet</button>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-lg text-white font-medium">3. Seberapa sering Anda memposting lokasi realtime
+                            (Check-in) di Story?</p>
+                        <div class="flex gap-4">
+                            <button onclick="updateScore(0)"
+                                class="quiz-btn px-6 py-2 rounded-lg border border-red-500/50 hover:bg-red-500/20 text-slate-300 transition-all">Sering</button>
+                            <button onclick="updateScore(25)"
+                                class="quiz-btn px-6 py-2 rounded-lg border border-green-500/50 hover:bg-green-500/20 text-slate-300 transition-all">Jarang
+                                / Tidak Pernah</button>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-lg text-white font-medium">4. Apakah akun Instagram/Twitter Anda digembok
+                            (Private)?</p>
+                        <div class="flex gap-4">
+                            <button onclick="updateScore(25)"
+                                class="quiz-btn px-6 py-2 rounded-lg border border-green-500/50 hover:bg-green-500/20 text-slate-300 transition-all">Ya,
+                                Private</button>
+                            <button onclick="updateScore(10)"
+                                class="quiz-btn px-6 py-2 rounded-lg border border-yellow-500/50 hover:bg-yellow-500/20 text-slate-300 transition-all">Publik
+                                (Sadar Risiko)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-result" class="hidden text-center mt-8 animate-pulse-slow">
+                    <div class="text-6xl font-bold mb-2 gradient-text" id="final-score">0%</div>
+                    <p class="text-xl text-white mb-4" id="final-msg">Evaluating...</p>
+                    <button onclick="location.reload()" class="text-sm text-slate-400 underline">Ulangi Tes</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let currentScore = 0;
+            let questionsAnswered = 0;
+
+            function updateScore(points) {
+                currentScore += points;
+                questionsAnswered++;
+
+                // Simple logic: if 4 questions answered, show result
+                if (questionsAnswered === 4) {
+                    const container = document.getElementById('quiz-container');
+                    const resultDiv = document.getElementById('quiz-result');
+                    const scoreText = document.getElementById('final-score');
+                    const msgText = document.getElementById('final-msg');
+
+                    container.classList.add('hidden');
+                    resultDiv.classList.remove('hidden');
+
+                    scoreText.innerText = currentScore + "%";
+
+                    if (currentScore >= 80) {
+                        msgText.innerText = "Luar Biasa! Pertahanan digital Anda sangat kuat.";
+                        msgText.className = "text-xl text-green-400 mb-4";
+                    } else if (currentScore >= 50) {
+                        msgText.innerText = "Cukup baik, tapi masih ada celah keamanan.";
+                        msgText.className = "text-xl text-yellow-400 mb-4";
+                    } else {
+                        msgText.innerText = "BAHAYA! Anda sangat rentan terkena Doxing.";
+                        msgText.className = "text-xl text-red-500 mb-4 font-bold";
+                    }
+                }
+            }
+
+            // Add active state styling to buttons when clicked (optional/simple UX)
+            document.querySelectorAll('.quiz-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    this.classList.add('bg-slate-700', 'text-white');
+                    // Disable sibling buttons
+                    this.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+                });
+            });
+        </script>
+    </section>
+
+    <!-- Tim Riset & Developer -->
+    <section class="py-16 bg-slate-900 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h3 class="text-2xl font-bold text-white mb-8">Tim Kelompok I IF-46-GAB0708</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 justify-items-center">
+
+                <div
+                    class="glass p-4 rounded-xl w-full hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center">
+                    <div class="w-20 h-20 bg-slate-700 rounded-full mb-3 overflow-hidden">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar">
+                    </div>
+                    <h4 class="text-sm font-bold text-white leading-tight mb-1">MUHAMMAD FARHAN AL HASAN</h4>
+                    <p class="text-slate-400 text-xs">NIM: 103012330007</p>
+                </div>
+
+                <div
+                    class="glass p-4 rounded-xl w-full hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center">
+                    <div class="w-20 h-20 bg-slate-700 rounded-full mb-3 overflow-hidden">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sitti" alt="Avatar">
+                    </div>
+                    <h4 class="text-sm font-bold text-white leading-tight mb-1">SITTI FADHILLAH NUR AHSAN</h4>
+                    <p class="text-slate-400 text-xs">NIM: 103012300120</p>
+                </div>
+
+                <div
+                    class="glass p-4 rounded-xl w-full hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center">
+                    <div class="w-20 h-20 bg-slate-700 rounded-full mb-3 overflow-hidden">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Akbar" alt="Avatar">
+                    </div>
+                    <h4 class="text-sm font-bold text-white leading-tight mb-1">AKBAR MAULANA PERDANA</h4>
+                    <p class="text-slate-400 text-xs">NIM: 103012300301</p>
+                </div>
+
+                <div
+                    class="glass p-4 rounded-xl w-full hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center">
+                    <div class="w-20 h-20 bg-slate-700 rounded-full mb-3 overflow-hidden">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Navero" alt="Avatar">
+                    </div>
+                    <h4 class="text-sm font-bold text-white leading-tight mb-1">NAVERO SANDYA AZKA PUTRA</h4>
+                    <p class="text-slate-400 text-xs">NIM: 103012300294</p>
+                </div>
+
+                <div
+                    class="glass p-4 rounded-xl w-full hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center">
+                    <div class="w-20 h-20 bg-slate-700 rounded-full mb-3 overflow-hidden">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Silmi" alt="Avatar">
+                    </div>
+                    <h4 class="text-sm font-bold text-white leading-tight mb-1">SILMI SILA NIA UMA</h4>
+                    <p class="text-slate-400 text-xs">NIM: 103012430070</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Legal & Footer -->
+    <section id="legal" class="py-16 px-4 sm:px-6 lg:px-8 bg-slate-950 border-t border-slate-800">
+        <div class="max-w-5xl mx-auto">
+            <!-- Legal Info -->
+            <div class="glass rounded-lg p-8 mb-12 border border-blue-800/30">
+                <div class="flex items-start space-x-4">
+                    <svg class="w-10 h-10 text-blue-500 flex-shrink-0" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-3">UU PDP: Payung Hukum yang Ada</h3>
+                        <p class="text-slate-300 leading-relaxed mb-4">
+                            <span class="font-semibold text-blue-400">Undang-Undang Perlindungan Data Pribadi (UU No. 27
+                                Tahun 2022)</span>
+                            memberikan landasan hukum untuk melindungi data pribadi warga negara Indonesia.
+                            Namun, <span class="text-red-400 font-semibold">implementasi penegakan hukum masih
+                                lemah</span>,
+                            dan proses hukum seringkali terlambat untuk mencegah dampak psikologis dan fisik dari
+                            doxing.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed">
+                            <span class="text-white font-semibold">Pesan kami:</span> Jangan hanya mengandalkan hukum.
+                            <span class="text-blue-400 font-semibold">Pertahanan terbaik adalah kesadaran dan tindakan
+                                preventif Anda sendiri</span>.
+                            Lindungi data Anda sebelum menjadi senjata di tangan yang salah.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center space-y-6">
+                <!-- Logo -->
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <svg class="w-10 h-10 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2L4 6v5c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4zm0 18c-3.2-1-6-5.2-6-9V7.3l6-3 6 3V11c0 3.8-2.8 8-6 9z" />
+                        <path d="M12 8c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3z" />
+                    </svg>
+                    <span class="text-2xl font-bold text-white">Perisai<span class="text-red-500">Digital</span></span>
+                </div>
+
+                <p class="text-slate-400 text-lg">
+                    Proyek aksi sosial oleh mahasiswa <span class="text-blue-400 font-semibold">Informatika</span>
+                    untuk melawan doxing dan mempromosikan literasi keamanan digital.
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span
+                        class="bg-blue-950/50 border border-blue-800 text-blue-400 px-4 py-2 rounded-full text-sm font-medium">
+                        #LawanDoxing
+                    </span>
+                    <span
+                        class="bg-green-950/50 border border-green-800 text-green-400 px-4 py-2 rounded-full text-sm font-medium">
+                        #PrivasiDigital
+                    </span>
+                    <span
+                        class="bg-purple-950/50 border border-purple-800 text-purple-400 px-4 py-2 rounded-full text-sm font-medium">
+                        #SDGs16
+                    </span>
+                </div>
+
+                <div class="pt-8 border-t border-slate-800">
+                    <p class="text-slate-500 text-sm">
+                        © 2025 PerisaiDigital. Created by Informatics Students - <span class="text-red-400">Telkom
+                            University</span>
+                    </p>
+                    <p class="text-slate-600 text-xs mt-2">
+                        Sumber penelitian: Digital Privacy & Chilling Effect on Activists/Journalists
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Accordion Functionality
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-target');
+                const content = document.getElementById(targetId);
+                const icon = btn.querySelector('.accordion-icon');
+
+                // Toggle active state
+                content.classList.toggle('active');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Google Dork Generator
+        const generateBtn = document.getElementById('generate-dork');
+        const targetNameInput = document.getElementById('target-name');
+        const dorkResults = document.getElementById('dork-results');
+        const dorkLinks = document.getElementById('dork-links');
+
+        generateBtn.addEventListener('click', () => {
+            const targetName = targetNameInput.value.trim();
+
+            if (!targetName) {
+                alert('Masukkan nama target terlebih dahulu!');
+                return;
+            }
+
+            // Clear previous results
+            dorkLinks.innerHTML = '';
+
+            // Generate dork queries
+            const dorks = [
+                {
+                    platform: 'Instagram',
+                    query: `site:instagram.com "${targetName}"`,
+                    icon: '📷',
+                    color: 'text-pink-400'
+                },
+                {
+                    platform: 'LinkedIn',
+                    query: `site:linkedin.com/in "${targetName}"`,
+                    icon: '💼',
+                    color: 'text-blue-400'
+                },
+                {
+                    platform: 'Facebook',
+                    query: `site:facebook.com "${targetName}"`,
+                    icon: '👥',
+                    color: 'text-blue-500'
+                },
+                {
+                    platform: 'Twitter/X',
+                    query: `site:x.com OR site:twitter.com "${targetName}"`,
+                    icon: '🐦',
+                    color: 'text-sky-400'
+                },
+                {
+                    platform: 'Email Search',
+                    query: `"${targetName}" @gmail.com OR @yahoo.com OR @outlook.com`,
+                    icon: '📧',
+                    color: 'text-red-400'
+                },
+                {
+                    platform: 'Document Leaks',
+                    query: `"${targetName}" filetype:pdf OR filetype:docx`,
+                    icon: '📄',
+                    color: 'text-yellow-400'
+                }
+            ];
+
+            // Generate links
+            dorks.forEach(dork => {
+                const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(dork.query)}`;
+
+                const linkElement = document.createElement('a');
+                linkElement.href = searchUrl;
+                linkElement.target = '_blank';
+                linkElement.className = 'block bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded p-4 transition-all terminal-text text-sm';
+                linkElement.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">${dork.icon}</span>
+                            <div>
+                                <div class="${dork.color} font-semibold">${dork.platform}</div>
+                                <div class="text-slate-500 text-xs mt-1">${dork.query}</div>
+                            </div>
+                        </div>
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                    </div>
+                `;
+
+                dorkLinks.appendChild(linkElement);
+            });
+
+            // Show results
+            dorkResults.classList.remove('hidden');
+
+            // Smooth scroll to results
+            setTimeout(() => {
+                dorkResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top"
+        class="fixed bottom-8 right-8 z-50 bg-red-600 hover:bg-red-700 text-white w-12 h-12 rounded-full shadow-lg shadow-red-900/50 flex items-center justify-center transition-all duration-300 opacity-0 translate-y-10 pointer-events-none"
+        aria-label="Scroll to top">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+    </button>
+
+    <script>
+        // Scroll to Top Button Logic
+        const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+                scrollToTopBtn.classList.add('opacity-100', 'translate-y-0');
+            } else {
+                scrollToTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                scrollToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+
+</html>
